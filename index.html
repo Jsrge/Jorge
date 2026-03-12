@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Formulario de Clientes</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+  <div class="form-title">Plantilla de Formulario de Información<br>de Clientes</div>
+
+  <form id="clienteForm">
+
+    <!-- ── TOP: Nombre / Administrador / ID / Fecha ── -->
+    <table class="form-table" style="margin-bottom:2px">
+      <tr class="h-lg">
+        <td class="lbl-top" style="width:50%">Nombre de Cliente</td>
+        <td class="lbl-top" style="width:50%">Administrador</td>
+      </tr>
+      <tr class="h-lg">
+        <td class="inp"><input name="clienteNombre" autocomplete="off"></td>
+        <td class="inp"><input name="administrador" autocomplete="off"></td>
+      </tr>
+    </table>
+
+    <table class="form-table" style="margin-bottom:16px">
+      <tr class="h-lg">
+        <td class="lbl-top" style="width:50%">N.º de ID de Cliente</td>
+        <td class="lbl-top" style="width:50%">Fecha</td>
+      </tr>
+      <tr class="h-lg">
+        <td class="inp"><input name="clienteID" autocomplete="off"></td>
+        <td class="inp"><input type="date" name="fecha"></td>
+      </tr>
+    </table>
+
+    <!-- ── INFORMACIÓN DE CLIENTE ── -->
+    <div class="section-header">Información de Cliente</div>
+    <table class="form-table">
+      <tr class="h-md">
+        <td class="lbl" style="width:130px">Nombre</td>
+        <td class="inp" style="width:calc(50% - 130px)"><input name="nombre" autocomplete="off"></td>
+        <td class="span-merged" rowspan="3" style="width:140px">Dirección Postal</td>
+        <td class="inp" rowspan="3" style="vertical-align:top; padding:6px 8px">
+          <textarea name="direccionPostal" class="area-merged"></textarea>
+        </td>
+      </tr>
+      <tr class="h-md">
+        <td class="lbl">Teléfono Celular</td>
+        <td class="inp"><input name="telefono" autocomplete="off"></td>
+      </tr>
+      <tr class="h-md">
+        <td class="lbl">Alt. Teléfono</td>
+        <td class="inp"><input name="telefonoAlt" autocomplete="off"></td>
+      </tr>
+      <tr class="h-md">
+        <td class="lbl">Correo Electrónico</td>
+        <td class="inp"><input name="email" type="email" autocomplete="off"></td>
+        <td class="span-merged" rowspan="3">Dirección de Trabajo</td>
+        <td class="inp" rowspan="3" style="vertical-align:top; padding:6px 8px">
+          <textarea name="direccionTrabajo" class="area-merged"></textarea>
+        </td>
+      </tr>
+      <tr class="h-md">
+        <td class="lbl">N.º de Seguro Social</td>
+        <td class="inp"><input name="seguroSocial" autocomplete="off"></td>
+      </tr>
+      <tr class="h-md">
+        <td class="lbl">Fecha de Nacimiento</td>
+        <td class="inp"><input type="date" name="nacimiento"></td>
+      </tr>
+    </table>
+
+    <!-- ── INFORMACIÓN SOBRE EL PAGO ── -->
+    <div class="section-header" style="margin-top:18px">Información sobre el Pago</div>
+    <table class="form-table">
+      <tr class="h-md">
+        <td class="lbl" style="width:130px">Pago A</td>
+        <td class="inp" style="width:calc(50% - 130px)"><input name="pagoA" autocomplete="off"></td>
+        <td class="lbl" style="width:130px">Fecha de Pago</td>
+        <td class="inp"><input type="date" name="fechaPago"></td>
+      </tr>
+      <tr class="h-md">
+        <td class="lbl">Número de Recibo</td>
+        <td class="inp"><input name="numeroRecibo" autocomplete="off"></td>
+        <td class="lbl">Importe Pagado</td>
+        <td class="inp">
+          <div class="amount-cell">
+            <span class="currency">$</span>
+            <input name="importePagado" type="number" step="0.01">
+          </div>
+        </td>
+      </tr>
+      <tr class="h-md">
+        <td class="lbl">Método de Pago</td>
+        <td class="inp"><input name="metodoPago" autocomplete="off"></td>
+        <td colspan="2"></td>
+      </tr>
+      <tr class="h-md">
+        <td class="lbl">Recibido De</td>
+        <td class="inp"><input name="recibidoDe" autocomplete="off"></td>
+        <td class="lbl">Recibido Por</td>
+        <td class="inp"><input name="recibidoPor" autocomplete="off"></td>
+      </tr>
+    </table>
+
+    <!-- ── CUENTA + PERÍODO ── -->
+    <div class="bottom-grid">
+
+      <div>
+        <table class="account-table">
+          <tr>
+            <th colspan="3">Información de la Cuenta</th>
+          </tr>
+          <tr>
+            <th>Saldo de la Cuenta</th>
+            <th>Este Pago</th>
+            <th>Saldo Adeudado</th>
+          </tr>
+          <tr>
+            <td class="amt"><span class="currency">$</span><input name="saldoCuenta" type="number" step="0.01" placeholder="-"></td>
+            <td class="amt"></td>
+            <td class="amt"></td>
+          </tr>
+          <tr>
+            <td class="amt"><span class="currency">$</span><input name="estePago" type="number" step="0.01" placeholder="-"></td>
+            <td class="amt"></td>
+            <td class="amt"></td>
+          </tr>
+          <tr>
+            <td class="amt"><span class="currency">$</span><input name="saldoAdeudado" type="number" step="0.01" placeholder="-"></td>
+            <td class="amt"></td>
+            <td class="amt"></td>
+          </tr>
+        </table>
+      </div>
+
+      <div>
+        <table class="account-table">
+          <tr>
+            <th colspan="2">Período de Pago</th>
+          </tr>
+          <tr>
+            <th>Desde</th>
+            <th>Hasta</th>
+          </tr>
+          <tr>
+            <td class="amt"><input type="date" name="periodoDesde"></td>
+            <td class="amt"></td>
+          </tr>
+          <tr>
+            <td class="amt"><input type="date" name="periodoHasta"></td>
+            <td class="amt"></td>
+          </tr>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- ── NOTAS ── -->
+    <div class="notes-block">
+      <div class="section-header">Notas</div>
+      <textarea class="notes-box" name="notas" rows="4"></textarea>
+    </div>
+
+    <!-- ── SUBMIT ── -->
+    <div class="submit-row">
+      <button type="submit" class="btn-save">Guardar Cliente</button>
+    </div>
+
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

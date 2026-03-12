@@ -1,0 +1,268 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue: #3a8cc4;
+  --blue-dark: #2c6e9e;
+  --header-bg: #dde8f0;
+  --cell-label: #c8d8e4;
+  --border: #bccdd8;
+  --text-label: #4a6070;
+  --white: #ffffff;
+  --bg: #f0f4f7;
+  --font: 'Barlow', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  padding: 40px 20px 60px;
+  color: #333;
+}
+
+/* ─── PAGE WRAPPER ─── */
+.page {
+  background: var(--white);
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px 40px 48px;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.10);
+}
+
+/* ─── TITLE ─── */
+.form-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.25;
+  margin-bottom: 22px;
+  border-bottom: 3px solid var(--blue);
+  padding-bottom: 10px;
+}
+
+/* ─── SECTION HEADER ─── */
+.section-header {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 20px 0 4px;
+}
+
+/* ─── FORM TABLE ─── */
+.form-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.form-table td {
+  border: 1px solid var(--border);
+  padding: 0;
+  vertical-align: middle;
+}
+
+/* Label cells */
+.lbl {
+  background: var(--cell-label);
+  color: var(--text-label);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 5px 8px;
+  white-space: nowrap;
+  text-align: right;
+  width: 1%;
+}
+
+.lbl-top {
+  background: var(--header-bg);
+  color: var(--text-label);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.span-merged {
+  background: var(--header-bg);
+  vertical-align: middle;
+  padding: 6px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  text-align: center;
+}
+
+/* Input cells */
+.inp {
+  padding: 6px 8px;
+  background: var(--white);
+}
+
+.inp input,
+.inp textarea,
+.inp select {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: var(--font);
+  font-size: 12.5px;
+  color: #2a2a2a;
+  background: transparent;
+  padding: 2px 0;
+}
+
+.inp input[type="date"] {
+  color: #555;
+}
+
+/* Merged textarea inside td */
+.area-merged {
+  width: 100%;
+  height: 80px;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font);
+  font-size: 12.5px;
+  background: transparent;
+  color: #2a2a2a;
+}
+
+/* Row heights */
+.h-lg td { height: 50px; }
+.h-md td { height: 34px; }
+.h-sm td { height: 28px; }
+
+/* Amount cell helper */
+.amount-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.currency {
+  color: #888;
+  font-size: 11px;
+}
+
+/* Focus highlight */
+td:focus-within {
+  outline: 2px solid #8ec4e4;
+  outline-offset: -1px;
+}
+
+/* ─── BOTTOM GRID (Cuenta + Periodo) ─── */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+  margin-top: 16px;
+}
+
+.account-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.account-table th {
+  background: var(--header-bg);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 6px 10px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.account-table td {
+  border: 1px solid var(--border);
+  padding: 0;
+}
+
+.account-table .amt {
+  padding: 6px 8px;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.account-table .amt input {
+  border: none;
+  outline: none;
+  font-family: var(--font);
+  font-size: 12.5px;
+  width: 100%;
+  background: transparent;
+  color: #2a2a2a;
+}
+
+.account-table .amt input[type="date"] {
+  color: #555;
+}
+
+/* ─── NOTES ─── */
+.notes-block {
+  margin-top: 18px;
+}
+
+.notes-block .section-header {
+  margin-top: 0;
+}
+
+.notes-box {
+  border: 1px solid var(--border);
+  width: 100%;
+  min-height: 90px;
+  padding: 8px 10px;
+  font-family: var(--font);
+  font-size: 12.5px;
+  resize: vertical;
+  color: #2a2a2a;
+  outline: none;
+}
+
+.notes-box:focus {
+  border-color: var(--blue);
+}
+
+/* ─── SUBMIT ─── */
+.submit-row {
+  margin-top: 28px;
+  text-align: right;
+}
+
+.btn-save {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 11px 32px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-save:hover {
+  background: var(--blue-dark);
+}
